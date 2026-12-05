@@ -1,26 +1,10 @@
 # slackbuilds_toolbox
 
-Tooling to build, lint and package my SlackBuilds, targeting the
-Slackware 15.0 branch. The SlackBuilds themselves live in a clone of my
+Tooling to build, lint and package SlackBuilds. The SlackBuilds themselves live in a clone of
 fork of the official SlackBuilds.org repository, so every change is a git
 diff against what SBo actually ships.
 
-## Packages
-
-- **development/age**: installs the official static `age`
-  release tarball: `age`, `age-keygen`, `age-inspect` and the
-  `age-plugin-*` helpers. No compiler/Go toolchain needed, x86_64 only.
-- **development/sops**: installs the official static `sops`
-  binary. No compiler/Go toolchain needed, x86_64 only.
-
-https://slackbuilds.org/repository/15.0/development/age/
-
-https://slackbuilds.org/repository/15.0/development/sops/
-
-`make packages` lists every package in the fork whose `.info` carries
-`MAINTAINER_EMAIL`.
-
-## Setup
+## SETUP
 
 1. Fork https://github.com/SlackBuildsOrg/slackbuilds on GitHub.
 2. Clone the fork next to this repo, where `FORK_OFFICIAL_SLACKBUILDS_PATH`
@@ -34,7 +18,7 @@ https://slackbuilds.org/repository/15.0/development/sops/
 3. Cloned it somewhere else? Pass the path, relative to the Makefile or
    absolute: `make lint PKG=development/age FORK_OFFICIAL_SLACKBUILDS_PATH=/path/to/clone`.
 
-## Updating a package
+## UPDATING A PACKAGE
 
 Start every change from the current official tree, never from an older
 local copy: SBo admins may edit what you submit.
@@ -53,7 +37,7 @@ git -C ../slackbuilds_fork diff upstream/master   # review exactly what changes
 Then submit: open a pull request from the branch, or upload
 `dist/age.tar.gz` through https://slackbuilds.org/submit/.
 
-## Usage
+## USAGE
 
 Requires GNU make and Docker. `PKG` is the package path inside the fork,
 `<category>/<name>`. Every target except `help`, `packages` and `clean`
@@ -86,7 +70,7 @@ Notes:
   it is a smoke test only.
 - Containers run as root: on Linux hosts, `dist/` ends up root-owned.
 
-## Submission Guidelines (slackbuilds.org)
+## SUBMISSION GUIDELINES (slackbuilds.org)
 
 Before submitting/updating a build on SBo:
 
@@ -104,3 +88,18 @@ Before submitting/updating a build on SBo:
   mailing list. Unmaintained builds can be adopted.
 
 Source: https://slackbuilds.org/guidelines/ and https://slackbuilds.org/faq/
+
+## OWNED PACKAGES
+
+- **development/age**: installs the official static `age`
+  release tarball: `age`, `age-keygen`, `age-inspect` and the
+  `age-plugin-*` helpers. No compiler/Go toolchain needed, x86_64 only.
+- **development/sops**: installs the official static `sops`
+  binary. No compiler/Go toolchain needed, x86_64 only.
+
+https://slackbuilds.org/repository/15.0/development/age/
+
+https://slackbuilds.org/repository/15.0/development/sops/
+
+`make packages` lists every package in the fork whose `.info` carries
+`MAINTAINER_EMAIL`.
